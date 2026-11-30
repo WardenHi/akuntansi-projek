@@ -1,0 +1,191 @@
+/* =====================================================================
+ * THEME
+ * ===================================================================== */
+:root {
+  --ink: #17242d;   /* main text colour and sidebar background */
+  --ac:  #2a7f62;   /* accent green: buttons, active menu, message bars */
+  --bg:  #edf0f3;   /* page background */
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font: 14px/1.45 system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  display: flex;          /* sidebar on the left, <main> on the right */
+  min-height: 100vh;
+}
+
+
+/* =====================================================================
+ * LAYOUT: sidebar (nav) and content (main)
+ * ===================================================================== */
+nav {
+  width: 236px;
+  background: var(--ink);
+  color: #fff;
+  padding: 18px 14px;
+  flex-shrink: 0;
+}
+
+nav h2 {
+  margin: 0 0 10px;
+  font: 600 20px Georgia, serif;
+}
+
+nav small {               /* menu group titles: Data, Akuntansi, ... */
+  display: block;
+  margin: 16px 0 4px;
+  opacity: .55;
+}
+
+nav a {
+  display: block;
+  color: #dbe6ea;
+  padding: 6px 8px;
+  border-radius: 5px;
+  text-decoration: none;
+}
+
+nav a:hover,
+nav a.on {                /* .on = current page */
+  background: var(--ac);
+  color: #fff;
+}
+
+main {
+  flex: 1;
+  padding: 24px;
+  overflow: auto;
+}
+
+h1 {
+  font: 600 24px Georgia, serif;
+  margin: 0 0 16px;
+}
+
+
+/* =====================================================================
+ * CARDS AND TABLES
+ * ===================================================================== */
+.card {
+  background: #fff;
+  border: 1px solid #d9dfe4;
+  border-radius: 6px;
+  padding: 14px;
+  margin-bottom: 14px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 7px 9px;
+  border-bottom: 1px solid #e4e8ec;
+  text-align: left;
+}
+
+th {
+  background: #f3f6f8;
+}
+
+.n {                      /* number columns */
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.hd td {                  /* journal header row */
+  background: #f3f6f8;
+}
+
+.ind {                    /* indented account name (kredit side) */
+  padding-left: 28px;
+}
+
+
+/* =====================================================================
+ * FORMS AND BUTTONS
+ * ===================================================================== */
+.grid {                   /* a row of labelled inputs that wraps */
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: end;
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  font-size: 12px;
+  gap: 3px;
+}
+
+input,
+select {
+  padding: 6px;
+  border: 1px solid #c5ced5;
+  border-radius: 5px;
+  font: inherit;
+}
+
+button,
+.btn {
+  background: var(--ac);
+  color: #fff;
+  border: 0;
+  padding: 7px 12px;
+  border-radius: 5px;
+  cursor: pointer;
+  text-decoration: none;
+  font: inherit;
+  display: inline-block;
+}
+
+.lnk {                    /* red text-only button, e.g. "Hapus" */
+  background: none;
+  color: #b3261e;
+  padding: 0;
+}
+
+
+/* =====================================================================
+ * MESSAGES AND DASHBOARD
+ * ===================================================================== */
+.msg {
+  background: #e3f1ec;
+  border-left: 4px solid var(--ac);
+  padding: 10px;
+  margin-bottom: 12px;
+}
+
+.stats {                  /* summary cards on the dashboard */
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.stats b {
+  display: block;
+  font: 600 22px Georgia, serif;
+}
+
+.steps a {                /* accounting-cycle buttons */
+  margin-right: 6px;
+}
+
+
+/* =====================================================================
+ * SMALL SCREENS: sidebar goes on top
+ * ===================================================================== */
+@media (max-width: 700px) {
+  body { flex-direction: column; }
+  nav  { width: auto; }
+}
