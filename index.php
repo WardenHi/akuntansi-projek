@@ -31,10 +31,13 @@ if(!isset($_SESSION['u'])):
 <?php exit; endif;
 
 /* ---------- routing ---------- */
-$T=['dashboard'=>'Dashboard','hutang'=>'Daftar Hutang','piutang'=>'Daftar Piutang','aset'=>'Daftar Aset',
+$T=['dashboard'=>'Dashboard',
+// 'hutang'=>'Daftar Hutang','piutang'=>'Daftar Piutang',
+'aset'=>'Daftar Aset',
     'akun'=>'Daftar Akun','jurnal'=>'Jurnal Umum','bukubesar'=>'Buku Besar','neraca_awal'=>'Neraca Saldo Awal','neraca_akhir'=>'Neraca Saldo Akhir',
     'posisi'=>'Laporan Posisi Keuangan','labarugi'=>'Laporan Laba Rugi',
-    'barang'=>'Data Barang','kategori'=>'Jenis Barang','merek'=>'Merek Barang','supplier'=>'Supplier'];
+    'barang'=>'Data Barang','kategori'=>'Jenis Barang','merek'=>'Merek Barang','supplier'=>'Supplier',
+    'pembelian'=>'Pembelian','penjualan'=>'Penjualan'];
 $p=$_GET['p']??'dashboard';if(!isset($T[$p]))$p='dashboard';
 $_GET['p']=$p;$jenis=$p;$mode=$p=='neraca_akhir'?'akhir':'awal';
 $file=['hutang'=>'hp','piutang'=>'hp','neraca_awal'=>'neraca','neraca_akhir'=>'neraca'][$p]??$p;
@@ -48,11 +51,15 @@ function on($k){global $p;return $k==$p?' class="on"':'';}
 <nav>
   <h2>Akuntansi</h2>
 
-  <small>Data</small>
+  <small>Data</small> 
   <a href="?p=dashboard"<?=on('dashboard')?>>Dashboard</a>
-  <a href="?p=hutang"<?=on('hutang')?>>Daftar Hutang</a>
-  <a href="?p=piutang"<?=on('piutang')?>>Daftar Piutang</a>
+  <!-- <a href="?p=hutang"<?=on('hutang')?>>Daftar Hutang</a>
+  <a href="?p=piutang"<?=on('piutang')?>>Daftar Piutang</a> -->
   <a href="?p=aset"<?=on('aset')?>>Daftar Aset</a>
+
+  <small>Transaksi</small>
+  <a href="?p=pembelian"<?=on('pembelian')?>>Pembelian</a>
+  <a href="?p=penjualan"<?=on('penjualan')?>>Penjualan</a>
 
   <small>Akuntansi</small>
   <a href="?p=akun"<?=on('akun')?>>Daftar Akun</a>

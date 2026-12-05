@@ -1,10 +1,10 @@
 <?php
+// List query: each item with its jenis and merek names
 $listSql = "
-    SELECT b.*,
-           k.nama_kategori,
-           COALESCE((SELECT SUM(jumlah_stok) FROM stok s WHERE s.id_barang = b.id_barang), 0) stok
+    SELECT b.*, j.nama_jenis, m.nama_merek
     FROM barang b
-    LEFT JOIN kategori k ON k.id_kategori = b.id_kategori
+    LEFT JOIN jenis_barang j ON j.id_jenis = b.id_jenis
+    LEFT JOIN merek m        ON m.id_merek = b.id_merek
     ORDER BY b.kode_barang
 ";
 
@@ -15,33 +15,26 @@ crud([
     'title' => 'barang',
     'sql'   => $listSql,
 
+    // Flag 'o' = optional
     'f' => [
         'kode_barang'  => ['Kode barang', 'text'],
         'nama_barang'  => ['Nama barang', 'text'],
-        'id_kategori'  => ['Jenis barang', 'select', opt('kategori', 'id_kategori', 'nama_kategori')],
-        'id_satuan'    => ['Satuan', 'select', opt('satuan', 'id_satuan', 'nama_satuan')],
+        'id_jenis'     => ['Jenis barang', 'select', opt('jenis_barang', 'id_jenis', 'nama_jenis')],
+        'id_merek'     => ['Merek', 'select', opt('merek', 'id_merek', 'nama_merek')],
         'harga_beli'   => ['Harga beli', 'number'],
         'harga_jual'   => ['Harga jual', 'number'],
+        'stok'         => ['Stok', 'number'],
         'stok_minimum' => ['Stok minimum', 'number', null, 'o'],
-        'stok_awal'    => ['Stok awal', 'number', null, 'vo'],
     ],
 
     'show' => [
-        'kode_barang'   => 'Kode',
-        'nama_barang'   => 'Nama Barang',
-        'nama_kategori' => 'Jenis',
-        'harga_jual'    => 'Harga',
-        'stok'          => 'Stok',
+        'kode_barang' => 'Kode',
+        'nama_barang' => 'Nama Barang',
+        'nama_jenis'  => 'Jenis',
+        'nama_merek'  => 'Merek',
+        'harga_jual'  => 'Harga',
+        'stok'        => 'Stok',
     ],
 
     'rp' => ['harga_jual'],
-
-    'post' => function ($id, $virtual) {
-        $openingStock = $virtual['stok_awal'] ?? 0;
-        if ($openingStock > 0) {
-            q("INSERT INTO stok VALUES(?,?,?,?,?,?,?)", [
-                nid('ST'), $openingStock, $id, 'barang', 'persediaan', date('Y-m-d'), $id,
-            ]);
-        }
-    },
 ]);

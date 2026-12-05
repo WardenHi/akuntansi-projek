@@ -15,7 +15,7 @@ $transactions = q("
     FROM detail_jurnal d
     JOIN jurnal j ON j.id_jurnal = d.id_jurnal
     WHERE j.tanggal BETWEEN ? AND ?
-    ORDER BY j.tanggal, j.no_jurnal
+    ORDER BY j.tanggal, j.id_jurnal
 ", [$dari, $sampai]);
 foreach ($transactions as $t) {
     $byAccount[$t['id_akun']][] = $t;
