@@ -69,15 +69,15 @@ $rowHtml = "<tr>"
 [$dari, $sampai] = rng();
 
 $entries = q("
-    SELECT j.tanggal, j.no_jurnal, j.keterangan, j.jenis, a.nama_akun, d.debit, d.kredit
+    SELECT j.id_jurnal, j.tanggal, j.keterangan, j.jenis_jurnal, a.nama_akun, d.debit, d.kredit
     FROM detail_jurnal d
     JOIN jurnal j ON j.id_jurnal = d.id_jurnal
     JOIN akun a   ON a.id_akun   = d.id_akun
     WHERE j.tanggal BETWEEN ? AND ?
-    ORDER BY j.tanggal, j.no_jurnal, d.debit DESC
+    ORDER BY j.tanggal, j.id_jurnal, d.debit DESC
 ", [$dari, $sampai]);
 
-$lastNo = '';
+$lastId = '';
 $totalDebit = $totalKredit = 0;
 ?>
 
@@ -93,12 +93,12 @@ $totalDebit = $totalKredit = 0;
         $totalKredit += $r['kredit'];
     ?>
 
-      <?php if ($r['no_jurnal'] != $lastNo): $lastNo = $r['no_jurnal']; ?>
+    <?php if ($r['id_jurnal'] != $lastId): $lastId = $r['id_jurnal']; ?>
       <tr class=hd>
         <td><?=h($r['tanggal'])?></td>
         <td colspan=3>
           <b><?=h($r['keterangan'])?></b>
-          <small><?=h($r['no_jurnal'])?><?=($r['jenis'] == 'penyesuaian') ? ' (penyesuaian)' : ''?></small>
+          <small><?=($r['jenis_jurnal'] == 'penyesuaian') ? '(penyesuaian)' : ''?></small></small>
         </td>
       </tr>
       <?php endif ?>

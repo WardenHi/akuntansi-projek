@@ -1,6 +1,6 @@
 <?php
 // This page serves both "hutang" and "piutang" ($jenis comes from index.php)
-$u = ($jenis == 'hutang') ? 'hutang' : 'piutang';
+$u = (($_GET['p'] ?? '') === 'hutang') ? 'hutang' : 'piutang';
 
 crud([
     't'     => 'hutang_piutang',

@@ -265,7 +265,7 @@ function rng() {
 //  Trial balance: every account with total debit (d) and credit (k) in the period.
 //  Pass $includeAdjustments=false to leave out 'penyesuaian' journals.
 function tb($from, $to, $includeAdjustments = true) {
-    $filter = $includeAdjustments ? '' : " AND j.jenis<>'penyesuaian'";
+    $filter = $includeAdjustments ? '' : " AND j.jenis_jurnal<>'penyesuaian'";
 
     return q("
         SELECT a.*, COALESCE(SUM(x.debit),0) d, COALESCE(SUM(x.kredit),0) k
@@ -343,23 +343,64 @@ function post_jurnal($date, $description, $jenis, $lines) {
         throw new Exception('Total debit dan kredit harus sama dan lebih dari 0.');
     }
 
-    $periode   = periode_for($date);
-    $id        = nid('J');
-    $journalNo = 'JU-' . date('ymd', strtotime($date)) . '-' . rand(100, 999);
+    $id = nid('J');
 
-    $db->beginTransaction();
+    $ownTransaction = !$db->inTransaction();
+    if ($ownTransaction) {
+        $db->beginTransaction();
+    }
     try {
-        q("INSERT INTO jurnal(id_jurnal,no_jurnal,keterangan,id_referensi,jenis_referensi,id_periode,id_user,tanggal,jenis)
-           VALUES(?,?,?,?,?,?,?,?,?)",
-          [$id, $journalNo, $description, $id, 'manual', $periode, $_SESSION['u'], $date, $jenis]);
+        q("INSERT INTO jurnal(id_jurnal,tanggal,jenis_jurnal,keterangan) VALUES(?,?,?,?)",
+          [$id, $date, $jenis, $description]);
 
+        // Column order of detail_jurnal: id_detail_jurnal, id_jurnal, debit, kredit, id_akun
         foreach ($lines as [$debit, $kredit, $akun]) {
             q("INSERT INTO detail_jurnal VALUES(?,?,?,?,?)",
               [nid('D'), $id, $debit, $kredit, $akun]);
         }
-        $db->commit();
+        if ($ownTransaction) {
+            $db->commit();
+        }
+        return $id;
     } catch (Exception $e) {
-        $db->rollBack();
+        if ($ownTransaction) {
+            $db->rollBack();
+        }
         throw $e;
     }
+}
+
+const AKUN_KAS        = '1-100';   // Kas
+const AKUN_PIUTANG    = '1-110';   // Piutang Usaha
+const AKUN_PERSEDIAAN = '1-120';   // Persediaan Barang Dagang
+const AKUN_HUTANG     = '2-100';   // Hutang Usaha
+const AKUN_PENJUALAN  = '4-100';   // Pendapatan Penjualan
+const AKUN_HPP        = '5-100';   // Harga Pokok Penjualan
+
+/** id_akun for a kode_akun, or a clear error if that account does not exist. */
+function akun_id($kode) {
+    $id = q("SELECT id_akun FROM akun WHERE kode_akun=? LIMIT 1", [$kode])[0]['id_akun'] ?? null;
+    if (!$id) {
+        throw new Exception("Akun dengan kode $kode tidak ditemukan di Daftar Akun.");
+    }
+    return $id;
+}
+
+function baca_item() {
+    $items = [];
+    foreach ($_POST['barang'] ?? [] as $i => $idBarang) {
+        $jumlah = (int)($_POST['jumlah'][$i] ?? 0);
+        $harga  = (float)($_POST['harga'][$i] ?? 0);
+        if ($idBarang === '' || $jumlah <= 0) {
+            continue;
+        }
+        if ($harga < 0) {
+            throw new Exception('Harga tidak boleh negatif.');
+        }
+        $items[] = [$idBarang, $jumlah, $harga];
+    }
+    if (!$items) {
+        throw new Exception('Tambahkan minimal satu barang.');
+    }
+    return $items;
 }

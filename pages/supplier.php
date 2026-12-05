@@ -5,16 +5,9 @@ crud([
     'p'     => 'S',
     'title' => 'supplier',
 
-    'f' => [
-        'nama_supplier' => ['Nama supplier', 'text'],
-        'no_telepon'    => ['No. telepon', 'text'],
-        'alamat'        => ['Alamat', 'text'],
-    ],
-
+    'f'    => ['nama_supplier' => ['Nama supplier', 'text']],
     'show' => [
         'id_supplier'   => 'Kode Supplier',
         'nama_supplier' => 'Nama Supplier',
-        'no_telepon'    => 'Telepon',
-        'alamat'        => 'Alamat',
     ],
 ]);
