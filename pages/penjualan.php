@@ -153,29 +153,29 @@ $rowHtml = "<tr>"
 ?>
 
 <?php if (!$barangOptions): ?>
-  <div class=msg>Belum ada barang. <a href="?p=barang">Tambah barang</a> dulu.</div>
+  <div class=msg>Belum Ada Barang <a href="?p=barang">Tambah Barang</a> Dulu</div>
 <?php endif ?>
 
 <form method=post class=card oninput="hitung()">
-  <b>Tambah penjualan</b>
+  <b>Tambah Penjualan</b>
   <input type=hidden name=simpan value=1>
 
   <div class=grid style="margin:8px 0">
     <label>Tanggal<input type=date name=tanggal value="<?=date('Y-m-d')?>" required></label>
-    <label>Nama Pelanggan (Boleh Kosong)<input name=nama_pelanggan maxlength=100></label>
+    <label>Nama Pelanggan<input name=nama_pelanggan maxlength=100></label>
     <label>Pembayaran<?=inp('pembayaran', ['', 'select', ['tunai' => 'Tunai']])?></label>
   </div>
 
   <table>
-    <thead><tr><th>Barang</th><th>Jumlah</th><th>Harga jual</th></tr></thead>
+    <thead><tr><th>Barang</th><th>Jumlah</th><th>Harga Jual</th></tr></thead>
     <tbody id=rows><?=$rowHtml?></tbody>
     <tfoot><tr><th colspan=2>Total</th><th class=n id=total>0</th></tr></tfoot>
   </table>
 
   <p>
     <button type=button data-r="<?=h($rowHtml)?>"
-            onclick="rows.insertAdjacentHTML('beforeend', this.dataset.r)">Tambah baris</button>
-    <button>Simpan penjualan</button>
+            onclick="rows.insertAdjacentHTML('beforeend', this.dataset.r)">Tambah Baris</button>
+    <button>Simpan Penjualan</button>
   </p>
   <small>
     Jurnal dibuat otomatis: Kas atau Piutang Usaha (debit) dan Pendapatan Penjualan (kredit),
@@ -261,11 +261,11 @@ $grandTotal = array_sum(array_column($sales, 'total'));
     <?php endforeach ?>
 
     <?php if (!$sales): ?>
-    <tr><td colspan=6>Belum ada penjualan pada periode ini</td></tr>
+    <tr><td colspan=6>Belum Ada Penjualan Pada Periode Ini</td></tr>
     <?php endif ?>
 
     <tr>
-      <th colspan=4>Total penjualan</th>
+      <th colspan=4>Total Penjualan</th>
       <th class=n><?=rp($grandTotal)?></th>
       <th></th>
     </tr>

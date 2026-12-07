@@ -22,5 +22,5 @@ $totalBeban      = blok('Pengeluaran (Beban)', $beban);
 ?>
 
 <div class=card>
-  <b>Laba (rugi) bersih: Rp <?=rp($totalPendapatan - $totalBeban)?></b>
+  <b>Laba: Rp <?=rp($totalPendapatan - $totalBeban)?></b>
 </div>

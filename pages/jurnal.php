@@ -34,8 +34,8 @@ $rowHtml = "<tr>"
 ?>
 
 <p>
-  <a class=btn href="?p=jurnal&add=umum">Tambah jurnal</a>
-  <a class=btn href="?p=jurnal&add=penyesuaian">Tambah penyesuaian</a>
+  <a class=btn href="?p=jurnal&add=umum">Tambah Jurnal</a>
+  <a class=btn href="?p=jurnal&add=penyesuaian">Tambah Penyesuaian</a>
 </p>
 
 <?php if (isset($_GET['add'])):
@@ -48,7 +48,7 @@ $rowHtml = "<tr>"
 
   <div class=grid style="margin:8px 0">
     <label>Tanggal<input type=date name=tgl value="<?=date('Y-m-d')?>" required></label>
-    <label>Rincian transaksi<input name=ket size=40 required></label>
+    <label>Rincian Transaksi<input name=ket size=40 required></label>
   </div>
 
   <table>
@@ -58,8 +58,8 @@ $rowHtml = "<tr>"
 
   <p>
     <button type=button data-r="<?=h($rowHtml)?>"
-            onclick="rows.insertAdjacentHTML('beforeend', this.dataset.r)">Tambah baris</button>
-    <button>Simpan jurnal</button>
+            onclick="rows.insertAdjacentHTML('beforeend', this.dataset.r)">Tambah Baris</button>
+    <button>Simpan Jurnal</button>
   </p>
 </form>
 <?php endif ?>

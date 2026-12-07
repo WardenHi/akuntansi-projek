@@ -39,7 +39,7 @@ foreach ($transactions as $t) {
 
     <?php if ($balance): ?>
     <tr>
-      <td><?=h($dari)?></td><td>Saldo awal periode</td>
+      <td><?=h($dari)?></td><td>Saldo Awal Periode</td>
       <td></td><td></td><td class=n><?=rp($balance)?></td>
     </tr>
     <?php endif ?>

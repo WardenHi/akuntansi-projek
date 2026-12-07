@@ -36,11 +36,11 @@ $sideOptions = ['debit' => 'Debit', 'kredit' => 'Kredit'];
   <form method=post class=grid style="margin-top:8px">
     <input type=hidden name=saldo value=1>
     <label>Nama akun<?=inp('akun', ['', 'select', $accountOptions])?></label>
-    <label>Jenis transaksi<?=inp('jenis', ['', 'select', $sideOptions])?></label>
+    <label>Jenis Transaksi<?=inp('jenis', ['', 'select', $sideOptions])?></label>
     <label>Jumlah<input type=number step=any min=1 name=jumlah required></label>
     <label>Tanggal<input type=date name=tgl value="<?=date('Y-m-d')?>" required></label>
     <label>Keterangan<input name=ket required></label>
-    <button>Simpan saldo</button>
+    <button>Simpan Saldo</button>
   </form>
 </div>
 
@@ -61,7 +61,6 @@ crud([
         'nama_akun'    => ['Nama akun', 'text'],
         'kelompok'     => ['Kelompok akun', 'select', $kelompok],
         'tipe'         => ['Tipe akun', 'select', $tipe],
-        'jenis_beban'  => ['Jenis beban (jika beban)', 'text', null, 'o'],
         'saldo_normal' => ['Saldo normal', 'select', $sideOptions],
     ],
 
@@ -70,6 +69,7 @@ crud([
         'nama_akun'   => 'Nama Akun',
         'kelompok'    => 'Kelompok',
         'tipe'        => 'Tipe',
-        'jenis_beban' => 'Jenis Beban',
+        'debit' => 'Debit',
+        'kredit' => 'Kredit',
     ],
 ]);
