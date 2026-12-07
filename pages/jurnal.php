@@ -84,7 +84,7 @@ $totalDebit = $totalKredit = 0;
 <div class=card>
   <table>
     <tr>
-      <th>Tanggal</th><th>Nama Akun dan Transaksi</th>
+      <th>Tanggal</th><th>Nama Akun</th>
       <th class=n>Debit</th><th class=n>Kredit</th>
     </tr>
 
@@ -94,17 +94,10 @@ $totalDebit = $totalKredit = 0;
     ?>
 
     <?php if ($r['id_jurnal'] != $lastId): $lastId = $r['id_jurnal']; ?>
-      <tr class=hd>
-        <td><?=h($r['tanggal'])?></td>
-        <td colspan=3>
-          <b><?=h($r['keterangan'])?></b>
-          <small><?=($r['jenis_jurnal'] == 'penyesuaian') ? '(penyesuaian)' : ''?></small></small>
-        </td>
-      </tr>
       <?php endif ?>
 
-      <tr>
-        <td></td>
+      <tr class="hd">
+        <td><?=h($r['tanggal'])?></td>
         <td<?=($r['kredit'] > 0) ? ' class=ind' : ''?>><?=h($r['nama_akun'])?></td>
         <td class=n><?=($r['debit']  > 0) ? rp($r['debit'])  : ''?></td>
         <td class=n><?=($r['kredit'] > 0) ? rp($r['kredit']) : ''?></td>

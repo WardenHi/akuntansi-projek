@@ -46,8 +46,9 @@ CREATE TABLE akun(
   nama_akun VARCHAR(255) NOT NULL,
   tipe_akun VARCHAR(20) NOT NULL,
   kelompok VARCHAR(30) NOT NULL DEFAULT 'Aktiva Lancar',
-  jenis_beban VARCHAR(50) NULL,
-  saldo_normal ENUM('debit', 'kredit') NOT NULL DEFAULT 'debit'
+  saldo_normal ENUM('debit', 'kredit') NOT NULL DEFAULT 'debit',
+  debit FLOAT NOT NULL DEFAULT 0,
+  kredit FLOAT NOT NULL DEFAULT 0,
 );
 
 CREATE TABLE jurnal(
