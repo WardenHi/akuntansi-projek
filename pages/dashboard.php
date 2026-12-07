@@ -42,13 +42,12 @@ $cards = [
 
 /* ---------- Accounting cycle shortcuts ---------- */
 $steps = [
-    '?p=jurnal'                  => '1. Jurnal umum',
-    '?p=bukubesar'               => '2. Buku besar',
-    '?p=neraca_awal'             => '3. Neraca saldo awal',
-    '?p=jurnal&add=penyesuaian'  => '4. Jurnal penyesuaian',
-    '?p=neraca_akhir'            => '5. Neraca saldo akhir',
-    '?p=posisi'                  => '6. Posisi keuangan',
-    '?p=labarugi'                => '7. Laba rugi',
+    '?p=jurnal'                  => 'Jurnal umum',
+    '?p=bukubesar'               => 'Buku besar',
+    '?p=neraca_awal'             => 'Neraca Saldo',
+    '?p=jurnal&add=penyesuaian'  => 'Jurnal penyesuaian',
+    '?p=posisi'                  => 'Posisi keuangan',
+    '?p=labarugi'                => 'Laba rugi',
 ];
 ?>
 

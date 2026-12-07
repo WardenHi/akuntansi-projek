@@ -24,7 +24,7 @@ function simpan_penjualan() {
     $items     = baca_item();
 
     // Look the accounts up first, so a missing account stops us before anything is written
-    $akunTerima     = akun_id($bayar == 'tunai' ? AKUN_KAS : AKUN_PIUTANG);
+    $akunTerima     = akun_id(AKUN_KAS);
     $akunPenjualan  = akun_id(AKUN_PENJUALAN);
     $akunHpp        = akun_id(AKUN_HPP);
     $akunPersediaan = akun_id(AKUN_PERSEDIAAN);
@@ -162,8 +162,8 @@ $rowHtml = "<tr>"
 
   <div class=grid style="margin:8px 0">
     <label>Tanggal<input type=date name=tanggal value="<?=date('Y-m-d')?>" required></label>
-    <label>Nama pelanggan (boleh kosong)<input name=nama_pelanggan maxlength=100></label>
-    <label>Pembayaran<?=inp('pembayaran', ['', 'select', ['tunai' => 'Tunai', 'kredit' => 'Kredit (piutang)']])?></label>
+    <label>Nama Pelanggan (Boleh Kosong)<input name=nama_pelanggan maxlength=100></label>
+    <label>Pembayaran<?=inp('pembayaran', ['', 'select', ['tunai' => 'Tunai']])?></label>
   </div>
 
   <table>
@@ -261,7 +261,7 @@ $grandTotal = array_sum(array_column($sales, 'total'));
     <?php endforeach ?>
 
     <?php if (!$sales): ?>
-    <tr><td colspan=6>Belum ada penjualan pada periode ini.</td></tr>
+    <tr><td colspan=6>Belum ada penjualan pada periode ini</td></tr>
     <?php endif ?>
 
     <tr>
