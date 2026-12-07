@@ -134,15 +134,15 @@ CREATE TABLE detail_penjualan(
     ON UPDATE CASCADE ON DELETE RESTRICT
 );
 
-CREATE TABLE aset(
-  id_aset            VARCHAR(10) PRIMARY KEY NOT NULL,
-  nama_aset          VARCHAR(255) NOT NULL,
-  tanggal_perolehan  DATE NOT NULL,
-  unit               INT NOT NULL DEFAULT 1,
-  umur_manfaat       INT NOT NULL,
-  harga_perolehan    DOUBLE NOT NULL,
-  penyusutan_bulanan DOUBLE NOT NULL
-);
+-- CREATE TABLE aset(
+--   id_aset            VARCHAR(10) PRIMARY KEY NOT NULL,
+--   nama_aset          VARCHAR(255) NOT NULL,
+--   tanggal_perolehan  DATE NOT NULL,
+--   unit               INT NOT NULL DEFAULT 1,
+--   umur_manfaat       INT NOT NULL,
+--   harga_perolehan    DOUBLE NOT NULL,
+--   penyusutan_bulanan DOUBLE NOT NULL
+-- );
 
 INSERT INTO akun (id_akun,kode_akun,nama_akun,tipe_akun,kelompok,jenis_beban,saldo_normal) VALUES
 ('A001','1-100','Kas','Aset','Aktiva Lancar',NULL,'debit'),
