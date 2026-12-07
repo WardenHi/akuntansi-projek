@@ -36,7 +36,7 @@ $T=['dashboard'=>'Dashboard',
 'aset'=>'Daftar Aset',
     'akun'=>'Daftar Akun','jurnal'=>'Jurnal Umum','bukubesar'=>'Buku Besar', 'neraca_awal'=>'Neraca Saldo',
     'posisi'=>'Laporan Posisi Keuangan','labarugi'=>'Laporan Laba Rugi',
-    'barang'=>'Data Barang','kategori'=>'Jenis Barang','merek'=>'Merek Barang','supplier'=>'Supplier',
+     'barang'=>'Data Barang','kategori'=>'Jenis Barang','merek'=>'Merek Barang','supplier'=>'Supplier','laporan_persediaan'=>'Laporan Persediaan',
     'pembelian'=>'Pembelian','penjualan'=>'Penjualan'];
 $p=$_GET['p']??'dashboard';if(!isset($T[$p]))$p='dashboard';
 $_GET['p']=$p;$jenis=$p;$mode=$p=='neraca_akhir'?'akhir':'awal';
@@ -49,12 +49,10 @@ function on($k){global $p;return $k==$p?' class="on"':'';}
 <title><?=h($T[$p])?></title>
 
 <nav>
-  <h2>Akuntansi</h2>
+  <h2>Sistem Akuntansi</h2>
 
   <small>Data</small> 
   <a href="?p=dashboard"<?=on('dashboard')?>>Dashboard</a>
-  <!-- <a href="?p=hutang"<?=on('hutang')?>>Daftar Hutang</a>
-  <a href="?p=piutang"<?=on('piutang')?>>Daftar Piutang</a> -->
   <a href="?p=aset"<?=on('aset')?>>Daftar Aset</a>
 
   <small>Transaksi</small>
@@ -76,6 +74,7 @@ function on($k){global $p;return $k==$p?' class="on"':'';}
   <a href="?p=kategori"<?=on('kategori')?>>Jenis Barang</a>
   <a href="?p=merek"<?=on('merek')?>>Merek Barang</a>
   <a href="?p=supplier"<?=on('supplier')?>>Supplier</a>
+  <a href="?p=laporan_persediaan"<?=on('laporan_persediaan')?>>Laporan Persediaan</a>
 
   <small>&nbsp;</small>
   <a href="?out=1">Keluar</a>
