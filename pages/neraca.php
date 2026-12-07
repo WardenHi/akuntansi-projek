@@ -52,7 +52,7 @@ $isBalanced = abs($totalDebit - $totalKredit) < 0.01;
 </div>
 
 <?php if ($isBalanced): ?>
-  <div class=msg>Neraca saldo seimbang.</div>
+  <div class=msg>Neraca Saldo Seimbang.</div>
 <?php else: ?>
-  <div class=msg>Tidak seimbang: selisih <?=rp($totalDebit - $totalKredit)?></div>
+  <div class=msg>Tidak Seimbang: Selisih <?=rp($totalDebit - $totalKredit)?></div>
 <?php endif ?>

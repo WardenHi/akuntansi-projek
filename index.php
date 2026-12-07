@@ -33,7 +33,6 @@ if(!isset($_SESSION['u'])):
 /* ---------- routing ---------- */
 $T=['dashboard'=>'Dashboard',
 // 'hutang'=>'Daftar Hutang','piutang'=>'Daftar Piutang',
-'aset'=>'Daftar Aset',
     'akun'=>'Daftar Akun','jurnal'=>'Jurnal Umum','bukubesar'=>'Buku Besar', 'neraca_awal'=>'Neraca Saldo',
     'posisi'=>'Laporan Posisi Keuangan','labarugi'=>'Laporan Laba Rugi',
      'barang'=>'Data Barang','kategori'=>'Jenis Barang','merek'=>'Merek Barang','supplier'=>'Supplier','laporan_persediaan'=>'Laporan Persediaan',
@@ -50,10 +49,7 @@ function on($k){global $p;return $k==$p?' class="on"':'';}
 
 <nav>
   <h2>Sistem Akuntansi</h2>
-
-  <small>Data</small> 
   <a href="?p=dashboard"<?=on('dashboard')?>>Dashboard</a>
-  <a href="?p=aset"<?=on('aset')?>>Daftar Aset</a>
 
   <small>Transaksi</small>
   <a href="?p=pembelian"<?=on('pembelian')?>>Pembelian</a>
@@ -63,10 +59,10 @@ function on($k){global $p;return $k==$p?' class="on"':'';}
   <a href="?p=akun"<?=on('akun')?>>Daftar Akun</a>
   <a href="?p=jurnal"<?=on('jurnal')?>>Jurnal Umum</a>
   <a href="?p=bukubesar"<?=on('bukubesar')?>>Buku Besar</a>
-  <a href="?p=neraca_awal"<?=on('neraca_awal')?>>Neraca Saldo</a>
-
+  
   <small>Laporan</small>
-  <a href="?p=posisi"<?=on('posisi')?>>Laporan Posisi Keuangan</a>
+  <a href="?p=neraca_awal"<?=on('neraca_awal')?>>Neraca Saldo</a>
+  <a href="?p=posisi"<?=on('posisi')?>>Laporan Keuangan</a>
   <a href="?p=labarugi"<?=on('labarugi')?>>Laporan Laba Rugi</a>
 
   <small>Persediaan</small>

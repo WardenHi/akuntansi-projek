@@ -35,7 +35,7 @@ $cards = [
     'Total aset'            => $aset,
     'Kewajiban'             => $kewajiban,
     'Modal + laba berjalan' => $modal + $laba,
-    'Laba (rugi) bersih'    => $laba,
+    'Laba'                  => $laba,
     // 'Sisa hutang'           => $hutang,
     // 'Sisa piutang'          => $piutang,
 ];
@@ -45,9 +45,8 @@ $steps = [
     '?p=jurnal'                  => 'Jurnal umum',
     '?p=bukubesar'               => 'Buku besar',
     '?p=neraca_awal'             => 'Neraca Saldo',
-    '?p=jurnal&add=penyesuaian'  => 'Jurnal penyesuaian',
-    '?p=posisi'                  => 'Posisi keuangan',
-    '?p=labarugi'                => 'Laba rugi',
+    '?p=posisi'                  => 'Laporan Keuangan',
+    '?p=laba'                    => 'Laba',
 ];
 ?>
 
@@ -59,13 +58,13 @@ $steps = [
 
 <?php if ($lowStock): ?>
   <div class=msg>
-    <?=$lowStock?> barang berada di bawah atau sama dengan stok minimum.
-    <a href="?p=barang">Lihat barang</a>
+    <?=$lowStock?> Barang berada di bawah atau sama dengan stok minimum
+    <a href="?p=barang">Lihat Barang</a>
   </div>
 <?php endif ?>
 
 <div class=card>
-  <b>Siklus akuntansi</b>
+  <b>Siklus Akuntansi</b>
   <p class=steps>
     <?php /* kept on one line so there is no whitespace between the buttons */ ?>
     <?php foreach ($steps as $href => $label): ?><a class=btn href="<?=$href?>"><?=$label?></a><?php endforeach ?>

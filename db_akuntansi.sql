@@ -95,8 +95,7 @@ CREATE TABLE akun(
   nama_akun VARCHAR(255) NOT NULL,
   tipe_akun VARCHAR(20) NOT NULL,
   kelompok VARCHAR(30) NOT NULL DEFAULT 'Aktiva Lancar',
-  jenis_beban VARCHAR(50) NULL,
-  saldo_normal ENUM('debit', 'kredit') NOT NULL DEFAULT 'debit'
+  saldo_normal ENUM('debit', 'kredit') NOT NULL DEFAULT 'debit',
   debit FLOAT NOT NULL DEFAULT 0,
   kredit FLOAT NOT NULL DEFAULT 0,
 );
@@ -185,6 +184,15 @@ CREATE TABLE detail_penjualan(
     ON UPDATE CASCADE ON DELETE RESTRICT
 );
 
+-- CREATE TABLE aset(
+--   id_aset            VARCHAR(10) PRIMARY KEY NOT NULL,
+--   nama_aset          VARCHAR(255) NOT NULL,
+--   tanggal_perolehan  DATE NOT NULL,
+--   unit               INT NOT NULL DEFAULT 1,
+--   umur_manfaat       INT NOT NULL,
+--   harga_perolehan    DOUBLE NOT NULL,
+--   penyusutan_bulanan DOUBLE NOT NULL
+-- );
 CREATE TABLE hutang_piutang(
   id_hp  VARCHAR(10) PRIMARY KEY NOT NULL,
   jenis  ENUM('hutang','piutang') NOT NULL,

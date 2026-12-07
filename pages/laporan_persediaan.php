@@ -14,16 +14,16 @@ foreach ($rows as $r) {
 ?>
 
 <div class=stats>
-  <div class=card>Total jenis barang<b><?=count($rows)?></b></div>
-  <div class=card>Total stok<b><?=$totalStok?></b></div>
-  <div class=card>Nilai persediaan<b>Rp <?=rp($totalNilai)?></b></div>
+  <div class=card>Total Jenis Barang<b><?=count($rows)?></b></div>
+  <div class=card>Total Stok<b><?=$totalStok?></b></div>
+  <div class=card>Nilai Persediaan<b>Rp <?=rp($totalNilai)?></b></div>
 </div>
 
 <div class=card>
   <table>
     <tr>
-      <th>Kode</th><th>Nama barang</th>
-      <th class=n>Stok</th><th class=n>Harga beli</th>
+      <th>Kode</th><th>Nama Barang</th>
+      <th class=n>Stok</th><th class=n>Harga Beli</th>
       <th class=n>Nilai</th><th>Status</th>
     </tr>
     <?php foreach ($rows as $r): ?>
@@ -37,7 +37,7 @@ foreach ($rows as $r) {
     </tr>
     <?php endforeach ?>
     <?php if (!$rows): ?>
-    <tr><td colspan=6>Belum ada barang.</td></tr>
+    <tr><td colspan=6>Belum Ada Barang</td></tr>
     <?php endif ?>
     <tr>
       <th colspan=2>Total</th>
