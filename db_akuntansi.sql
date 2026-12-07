@@ -1,5 +1,7 @@
 -- DROP DATABASE IF NOT EXISTS db_akuntansi;
 -- CREATE DATABASE IF NOT EXISTS db_akuntansi;
+-- DROP DATABASE IF NOT EXISTS db_akuntansi;
+-- CREATE DATABASE IF NOT EXISTS db_akuntansi;
 
 USE db_akuntansi;
 
@@ -11,9 +13,9 @@ CREATE TABLE user(
  role ENUM('admin', 'user') NOT NULL
 );
 
--- CREATE TABLE satuan(
---   id_satuan VARCHAR(10) PRIMARY KEY NOT NULL,
---   nama_satuan VARCHAR(255) NOT NULL
+-- CREATE TABLE jenis_barang(
+--   id_jenis   VARCHAR(10)  PRIMARY KEY NOT NULL,
+--   nama_jenis VARCHAR(255) NOT NULL
 -- );
 
 CREATE TABLE jenis_barang(
@@ -31,11 +33,10 @@ CREATE TABLE supplier(
   nama_supplier VARCHAR(255) NOT NULL
 );
 
-CREATE TABLE kategori(
-  id_kategori VARCHAR(10) PRIMARY KEY NOT NULL,
-  nama_kategori VARCHAR(255) NOT NULL
+CREATE TABLE merek(
+  id_merek   VARCHAR(10)  PRIMARY KEY NOT NULL,
+  nama_merek VARCHAR(255) NOT NULL
 );
-
 CREATE TABLE barang(
   id_barang VARCHAR(10) PRIMARY KEY NOT NULL,
   kode_barang VARCHAR(255) NOT NULL,
@@ -92,7 +93,7 @@ CREATE TABLE akun(
   id_akun VARCHAR(10) PRIMARY KEY NOT NULL,
   kode_akun VARCHAR(10) NOT NULL,
   nama_akun VARCHAR(255) NOT NULL,
-  tipe VARCHAR(20) NOT NULL,
+  tipe_akun VARCHAR(20) NOT NULL,
   kelompok VARCHAR(30) NOT NULL DEFAULT 'Aktiva Lancar',
   jenis_beban VARCHAR(50) NULL,
   saldo_normal ENUM('debit', 'kredit') NOT NULL DEFAULT 'debit'
@@ -100,12 +101,6 @@ CREATE TABLE akun(
 
 CREATE TABLE jurnal(
   id_jurnal VARCHAR(10) PRIMARY KEY NOT NULL,
-  -- no_jurnal VARCHAR(20) NOT NULL,
-  -- keterangan VARCHAR(255) NOT NULL,
-  -- id_referensi VARCHAR(10) NOT NULL,
-  -- jenis_referensi VARCHAR(255) NOT NULL,
-  -- id_periode VARCHAR(10) NOT NULL,
-  -- id_user VARCHAR(10) NOT NULL
   tanggal DATE NOT NULL,
   jenis_jurnal ENUM('umum','penyesuaian','saldo_awal') NOT NULL DEFAULT 'umum',
   keterangan   VARCHAR(255) NOT NULL
@@ -204,6 +199,12 @@ CREATE TABLE aset(
   unit               INT NOT NULL DEFAULT 1,
   umur_manfaat       INT NOT NULL,
   harga_perolehan    DOUBLE NOT NULL,
+  id_aset            VARCHAR(10) PRIMARY KEY NOT NULL,
+  nama_aset          VARCHAR(255) NOT NULL,
+  tanggal_perolehan  DATE NOT NULL,
+  unit               INT NOT NULL DEFAULT 1,
+  umur_manfaat       INT NOT NULL,
+  harga_perolehan    DOUBLE NOT NULL,
   penyusutan_bulanan DOUBLE NOT NULL
 );
 
@@ -243,7 +244,7 @@ INSERT INTO akun (id_akun,kode_akun,nama_akun,tipe,kelompok,jenis_beban,saldo_no
 ('A012','5-200','Beban Gaji','Beban','Beban','Beban Operasional','debit'),
 ('A013','5-300','Beban Listrik, Air dan Telepon','Beban','Beban','Beban Operasional','debit'),
 ('A014','5-400','Beban Penyusutan','Beban','Beban','Beban Non-Kas','debit');
-
+ 
 -- -- FOREIGN KEY CONSTRAINTS
 
 -- -- barang
