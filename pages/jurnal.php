@@ -34,8 +34,8 @@ $rowHtml = "<tr>"
 ?>
 
 <p>
-  <a class=btn href="?p=jurnal&add=umum">Tambah jurnal</a>
-  <a class=btn href="?p=jurnal&add=penyesuaian">Tambah penyesuaian</a>
+  <a class=btn href="?p=jurnal&add=umum">Tambah Jurnal</a>
+  <a class=btn href="?p=jurnal&add=penyesuaian">Tambah Penyesuaian</a>
 </p>
 
 <?php if (isset($_GET['add'])):
@@ -48,7 +48,7 @@ $rowHtml = "<tr>"
 
   <div class=grid style="margin:8px 0">
     <label>Tanggal<input type=date name=tgl value="<?=date('Y-m-d')?>" required></label>
-    <label>Rincian transaksi<input name=ket size=40 required></label>
+    <label>Rincian Transaksi<input name=ket size=40 required></label>
   </div>
 
   <table>
@@ -58,8 +58,8 @@ $rowHtml = "<tr>"
 
   <p>
     <button type=button data-r="<?=h($rowHtml)?>"
-            onclick="rows.insertAdjacentHTML('beforeend', this.dataset.r)">Tambah baris</button>
-    <button>Simpan jurnal</button>
+            onclick="rows.insertAdjacentHTML('beforeend', this.dataset.r)">Tambah Baris</button>
+    <button>Simpan Jurnal</button>
   </p>
 </form>
 <?php endif ?>
@@ -84,7 +84,7 @@ $totalDebit = $totalKredit = 0;
 <div class=card>
   <table>
     <tr>
-      <th>Tanggal</th><th>Nama Akun dan Transaksi</th>
+      <th>Tanggal</th><th>Nama Akun</th>
       <th class=n>Debit</th><th class=n>Kredit</th>
     </tr>
 
@@ -94,17 +94,10 @@ $totalDebit = $totalKredit = 0;
     ?>
 
     <?php if ($r['id_jurnal'] != $lastId): $lastId = $r['id_jurnal']; ?>
-      <tr class=hd>
-        <td><?=h($r['tanggal'])?></td>
-        <td colspan=3>
-          <b><?=h($r['keterangan'])?></b>
-          <small><?=($r['jenis_jurnal'] == 'penyesuaian') ? '(penyesuaian)' : ''?></small></small>
-        </td>
-      </tr>
       <?php endif ?>
 
-      <tr>
-        <td></td>
+      <tr class="hd">
+        <td><?=h($r['tanggal'])?></td>
         <td<?=($r['kredit'] > 0) ? ' class=ind' : ''?>><?=h($r['nama_akun'])?></td>
         <td class=n><?=($r['debit']  > 0) ? rp($r['debit'])  : ''?></td>
         <td class=n><?=($r['kredit'] > 0) ? rp($r['kredit']) : ''?></td>

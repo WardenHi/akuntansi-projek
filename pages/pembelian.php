@@ -142,21 +142,21 @@ $rowHtml = "<tr>"
 ?>
 
 <?php if (!$supplierOptions): ?>
-  <div class=msg>Belum ada supplier. <a href="?p=supplier">Tambah supplier</a> dulu.</div>
+  <div class=msg>Belum ada supplier. <a href="?p=supplier">Tambah Supplier</a> Dulu.</div>
 <?php endif ?>
 <?php if (!$barangOptions): ?>
-  <div class=msg>Belum ada barang. <a href="?p=barang">Tambah barang</a> dulu.</div>
+  <div class=msg>Belum Ada Barang. <a href="?p=barang">Tambah Barang</a> Dulu.</div>
 <?php endif ?>
 
 <form method=post class=card oninput="hitung()">
-  <b>Tambah pembelian</b>
+  <b>Tambah Pembelian</b>
   <input type=hidden name=simpan value=1>
 
   <div class=grid style="margin:8px 0">
     <label>Tanggal<input type=date name=tanggal value="<?=date('Y-m-d')?>" required></label>
     <label>Supplier
       <select name=id_supplier required>
-        <option value="">- pilih supplier -</option>
+        <option value="">- Pilih Supplier -</option>
         <?=$supplierOptions?>
       </select>
     </label>
@@ -172,7 +172,7 @@ $rowHtml = "<tr>"
   <p>
     <button type=button data-r="<?=h($rowHtml)?>"
             onclick="rows.insertAdjacentHTML('beforeend', this.dataset.r)">Tambah baris</button>
-    <button>Simpan pembelian</button>
+    <button>Simpan Pembelian</button>
   </p>
   <small>Jurnal dibuat otomatis: Persediaan (debit) dan Kas atau Hutang Usaha (kredit). Stok bertambah.</small>
 </form>
@@ -253,11 +253,11 @@ $grandTotal = array_sum(array_column($purchases, 'total'));
     <?php endforeach ?>
 
     <?php if (!$purchases): ?>
-    <tr><td colspan=6>Belum ada pembelian pada periode ini.</td></tr>
+    <tr><td colspan=6>Belum ada pembelian pada periode ini</td></tr>
     <?php endif ?>
 
     <tr>
-      <th colspan=4>Total pembelian</th>
+      <th colspan=4>Total Pembelian</th>
       <th class=n><?=rp($grandTotal)?></th>
       <th></th>
     </tr>
