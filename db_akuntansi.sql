@@ -33,10 +33,10 @@ CREATE TABLE supplier(
   nama_supplier VARCHAR(255) NOT NULL
 );
 
-CREATE TABLE merek(
-  id_merek   VARCHAR(10)  PRIMARY KEY NOT NULL,
-  nama_merek VARCHAR(255) NOT NULL
-);
+-- CREATE TABLE merek(
+--   id_merek   VARCHAR(10)  PRIMARY KEY NOT NULL,
+--   nama_merek VARCHAR(255) NOT NULL
+-- );
 CREATE TABLE barang(
   id_barang VARCHAR(10) PRIMARY KEY NOT NULL,
   kode_barang VARCHAR(255) NOT NULL,
@@ -93,11 +93,12 @@ CREATE TABLE akun(
   id_akun VARCHAR(10) PRIMARY KEY NOT NULL,
   kode_akun VARCHAR(10) NOT NULL,
   nama_akun VARCHAR(255) NOT NULL,
-  tipe_akun VARCHAR(20) NOT NULL,
+  tipe VARCHAR(20) NOT NULL,
   kelompok VARCHAR(30) NOT NULL DEFAULT 'Aktiva Lancar',
+  jenis_beban VARCHAR(50) NULL,
   saldo_normal ENUM('debit', 'kredit') NOT NULL DEFAULT 'debit',
   debit FLOAT NOT NULL DEFAULT 0,
-  kredit FLOAT NOT NULL DEFAULT 0,
+  kredit FLOAT NOT NULL DEFAULT 0
 );
 
 CREATE TABLE jurnal(
@@ -193,14 +194,14 @@ CREATE TABLE detail_penjualan(
 --   harga_perolehan    DOUBLE NOT NULL,
 --   penyusutan_bulanan DOUBLE NOT NULL
 -- );
-CREATE TABLE hutang_piutang(
-  id_hp  VARCHAR(10) PRIMARY KEY NOT NULL,
-  jenis  ENUM('hutang','piutang') NOT NULL,
-  nama   VARCHAR(255) NOT NULL,
-  tanggal DATE NOT NULL,
-  debit  DOUBLE NOT NULL DEFAULT 0,
-  kredit DOUBLE NOT NULL DEFAULT 0
-);
+-- CREATE TABLE hutang_piutang(
+--   id_hp  VARCHAR(10) PRIMARY KEY NOT NULL,
+--   jenis  ENUM('hutang','piutang') NOT NULL,
+--   nama   VARCHAR(255) NOT NULL,
+--   tanggal DATE NOT NULL,
+--   debit  DOUBLE NOT NULL DEFAULT 0,
+--   kredit DOUBLE NOT NULL DEFAULT 0
+-- );
 
 -- CREATE TABLE aset(
 --   id_aset            VARCHAR(10) PRIMARY KEY NOT NULL,

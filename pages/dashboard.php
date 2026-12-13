@@ -31,7 +31,7 @@ $steps = [
     '?p=bukubesar'               => 'Buku besar',
     '?p=neraca_awal'             => 'Neraca Saldo',
     '?p=posisi'                  => 'Laporan Keuangan',
-    '?p=laba'                    => 'Laporan Laba Rugi',
+    '?p=labarugi'                    => 'Laporan Laba Rugi',
 ];
 ?>
 
@@ -68,7 +68,7 @@ new Chart(document.getElementById('kurva'), {
     labels: ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'],
     datasets: [
       { label: 'Penjualan', data: <?=json_encode($dataJual)?>, borderColor: 'blue',  tension: 0.3 },
-      { label: 'Laba',      data: <?=json_encode($dataLaba)?>, borderColor: 'green', tension: 0.3 }
+      { label: 'Laba',      data: <?=json_encode($dataLaba)?>, borderColor: 'black', tension: 0.3 }
     ]
   }
 });
