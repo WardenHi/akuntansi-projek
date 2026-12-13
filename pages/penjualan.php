@@ -146,7 +146,7 @@ foreach (q("SELECT id_barang, kode_barang, nama_barang, harga_jual, stok FROM ba
 
 // One blank item row (also reused by the "Tambah baris" button)
 $rowHtml = "<tr>"
-         . "<td><select name='barang[]' onchange='pilih(this)'><option value=''>- pilih barang -</option>$barangOptions</select></td>"
+         . "<td><select name='barang[]' onchange='pilih(this)'><option value=''>- Pilih Barang -</option>$barangOptions</select></td>"
          . "<td><input type=number name='jumlah[]' class=jml min=1 step=1 value=1></td>"
          . "<td><input type=number name='harga[]' class=harga min=0 step=any></td>"
          . "</tr>";
