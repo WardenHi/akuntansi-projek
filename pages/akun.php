@@ -160,6 +160,17 @@ crud([
         }
         return $data;
     },
+    'sql'   => 'SELECT * FROM akun ORDER BY kode_akun',
+
+    'f' => [
+        'kode_akun'    => ['Kode akun', 'text'],
+        'nama_akun'    => ['Nama akun', 'text'],
+        'kelompok'     => ['Kelompok akun', 'select', $kelompok],
+        'tipe'         => ['Tipe akun', 'select', $tipe],
+        'saldo_normal' => ['Saldo normal', 'select', $sideOptions],
+        'debit'  => ['Debit', 'number', null, 'o'],
+        'kredit' => ['Kredit', 'number', null, 'o'],
+    ],          
 
     'show' => [
         'kode_akun' => 'Kode',
@@ -169,4 +180,11 @@ crud([
         'debit'     => 'Debit',
         'kredit'    => 'Kredit',
     ],
+
+    'rp'  => ['debit', 'kredit'],
+    'pre' => function ($data) {
+        $data['debit']  ??= 0;
+        $data['kredit'] ??= 0;
+        return $data;
+    },
 ]);

@@ -99,6 +99,8 @@ CREATE TABLE akun(
   saldo_normal ENUM('debit', 'kredit') NOT NULL DEFAULT 'debit',
   debit FLOAT NOT NULL DEFAULT 0,
   kredit FLOAT NOT NULL DEFAULT 0
+  debit DOUBLE NOT NULL DEFAULT 0,
+  kredit DOUBLE NOT NULL DEFAULT 0,
 );
 
 CREATE TABLE jurnal(
