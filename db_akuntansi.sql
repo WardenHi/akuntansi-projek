@@ -202,21 +202,21 @@ CREATE TABLE hutang_piutang(
   kredit DOUBLE NOT NULL DEFAULT 0
 );
 
-CREATE TABLE aset(
-  id_aset            VARCHAR(10) PRIMARY KEY NOT NULL,
-  nama_aset          VARCHAR(255) NOT NULL,
-  tanggal_perolehan  DATE NOT NULL,
-  unit               INT NOT NULL DEFAULT 1,
-  umur_manfaat       INT NOT NULL,
-  harga_perolehan    DOUBLE NOT NULL,
-  id_aset            VARCHAR(10) PRIMARY KEY NOT NULL,
-  nama_aset          VARCHAR(255) NOT NULL,
-  tanggal_perolehan  DATE NOT NULL,
-  unit               INT NOT NULL DEFAULT 1,
-  umur_manfaat       INT NOT NULL,
-  harga_perolehan    DOUBLE NOT NULL,
-  penyusutan_bulanan DOUBLE NOT NULL
-);
+-- CREATE TABLE aset(
+--   id_aset            VARCHAR(10) PRIMARY KEY NOT NULL,
+--   nama_aset          VARCHAR(255) NOT NULL,
+--   tanggal_perolehan  DATE NOT NULL,
+--   unit               INT NOT NULL DEFAULT 1,
+--   umur_manfaat       INT NOT NULL,
+--   harga_perolehan    DOUBLE NOT NULL,
+--   id_aset            VARCHAR(10) PRIMARY KEY NOT NULL,
+--   nama_aset          VARCHAR(255) NOT NULL,
+--   tanggal_perolehan  DATE NOT NULL,
+--   unit               INT NOT NULL DEFAULT 1,
+--   umur_manfaat       INT NOT NULL,
+--   harga_perolehan    DOUBLE NOT NULL,
+--   penyusutan_bulanan DOUBLE NOT NULL
+-- );
 
 -- CREATE TABLE transaksi(
 --   id_transaksi VARCHAR(10) PRIMARY KEY NOT NULL,
