@@ -45,37 +45,41 @@ function on($k){global $p;return $k==$p?' class="on"':'';}
 <!doctype html>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+<style>nav a i { margin-right: 8px; }</style>
 <title><?=h($T[$p])?></title>
 
 <nav>
-  <h2>Sistem Akuntansi</h2>
-  <a href="?p=dashboard"<?=on('dashboard')?>>Dashboard</a>
+  <h2 class="brand">
+  <i class="bi bi-wallet2"></i>
+  <span>Sistem Akuntansi</span>
+  </h2>
+  <a href="?p=dashboard"<?=on('dashboard')?>><i class="bi bi-speedometer2"></i> Dashboard</a>
 
   <small>Transaksi</small>
-  <a href="?p=pembelian"<?=on('pembelian')?>>Pembelian</a>
-  <a href="?p=penjualan"<?=on('penjualan')?>>Penjualan</a>
+  <a href="?p=pembelian"<?=on('pembelian')?>><i class="bi bi-cart"></i> Pembelian</a>
+  <a href="?p=penjualan"<?=on('penjualan')?>><i class="bi bi-cash-coin"></i> Penjualan</a>
 
   <small>Akuntansi</small>
-  <a href="?p=akun"<?=on('akun')?>>Daftar Akun</a>
-  <a href="?p=jurnal"<?=on('jurnal')?>>Jurnal Umum</a>
-  <a href="?p=bukubesar"<?=on('bukubesar')?>>Buku Besar</a>
-  
+  <a href="?p=akun"<?=on('akun')?>><i class="bi bi-list-ul"></i> Daftar Akun</a>
+  <a href="?p=jurnal"<?=on('jurnal')?>><i class="bi bi-journal-text"></i> Jurnal Umum</a>
+  <a href="?p=bukubesar"<?=on('bukubesar')?>><i class="bi bi-book"></i> Buku Besar</a>
+
   <small>Laporan</small>
-  <a href="?p=neraca_awal"<?=on('neraca_awal')?>>Neraca Saldo</a>
-  <a href="?p=posisi"<?=on('posisi')?>>Laporan Keuangan</a>
-  <a href="?p=labarugi"<?=on('labarugi')?>>Laporan Laba Rugi</a>
+  <a href="?p=neraca_awal"<?=on('neraca_awal')?>><i class="bi bi-clipboard-data"></i> Neraca Saldo</a>
+  <a href="?p=posisi"<?=on('posisi')?>><i class="bi bi-bar-chart"></i> Laporan Keuangan</a>
+  <a href="?p=labarugi"<?=on('labarugi')?>><i class="bi bi-graph-up"></i> Laporan Laba Rugi</a>
 
   <small>Persediaan</small>
-  <a href="?p=barang"<?=on('barang')?>>Data Barang</a>
-  <a href="?p=kategori"<?=on('kategori')?>>Jenis Barang</a>
-  <a href="?p=merek"<?=on('merek')?>>Merek Barang</a>
-  <a href="?p=supplier"<?=on('supplier')?>>Supplier</a>
-  <a href="?p=laporan_persediaan"<?=on('laporan_persediaan')?>>Laporan Persediaan</a>
+  <a href="?p=barang"<?=on('barang')?>><i class="bi bi-box-seam"></i> Data Barang</a>
+  <a href="?p=kategori"<?=on('kategori')?>><i class="bi bi-tags"></i> Jenis Barang</a>
+  <a href="?p=merek"<?=on('merek')?>><i class="bi bi-bookmark"></i> Merek Barang</a>
+  <a href="?p=supplier"<?=on('supplier')?>><i class="bi bi-truck"></i> Supplier</a>
+  <a href="?p=laporan_persediaan"<?=on('laporan_persediaan')?>><i class="bi bi-clipboard-check"></i> Laporan Persediaan</a>
 
   <small>&nbsp;</small>
-  <a href="?out=1">Keluar</a>
+  <a href="?out=1"><i class="bi bi-box-arrow-right"></i> Keluar</a>
 </nav>
-
 <main>
   <h1><?=h($T[$p])?></h1>
   <?php if($m=flash()): ?><div class="msg"><?=h($m)?></div><?php endif ?>

@@ -21,6 +21,7 @@ $totalPendapatan = blok('Pendapatan', $pendapatan);
 $totalBeban      = blok('Pengeluaran (Beban)', $beban);
 ?>
 
+<?php $laba = $totalPendapatan - $totalBeban; ?>
 <div class=card>
-  <b>Laba: Rp <?=rp($totalPendapatan - $totalBeban)?></b>
+  <b><?= $laba < 0 ? 'Rugi Bersih' : 'Laba Bersih' ?>: Rp <?=rp(abs($laba))?></b>
 </div>

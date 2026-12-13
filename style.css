@@ -1,7 +1,9 @@
  :root {
-  --ink: #6674c4;   /* text colour and sidebar background */
-  --ac:  #5c75d8;   /* buttons, active menu, message bars */
-  --bg:  #5fa7e1;   /* page background */
+  --ink: #3d5a9a; 
+  --side: #000000;  /* text colour and sidebar background */
+  --ac:  #3450cd;   /* buttons, active menu, message bars */
+  --bg:  #4590c5;   /* page background */
+  --line: #446692;
   border: 3px solid #000000;
   border-radius: 6px;
 }
@@ -24,7 +26,7 @@ body {
 nav {
   width: 236px;
   background: var(--ink);
-  color: #000000;
+  color: #ffffff;
   padding: 18px 14px;
   flex-shrink: 0;
 }
@@ -44,9 +46,10 @@ nav small {               /* menu group titles: Data, Akuntansi, ... */
 
 nav a {
   display: block;
-  color: #000000;
+  color: #000;
   padding: 6px 8px;
   border-radius: 5px;
+  font-weight: bold;
   text-decoration: none;
 }
 
@@ -187,4 +190,43 @@ button,
 @media (max-width: 700px) {
   body { flex-direction: column; }
   nav  { width: auto; }
+}
+nav h2.brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding-bottom: 14px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid rgba(77, 62, 62, 0.4);
+  font: 700 18px system-ui, sans-serif;
+  color: #fff;
+}
+
+nav h2.brand i {
+  font-size: 34px;
+}
+
+nav {
+  background: linear-gradient(180deg, #425369, #371c72);
+}
+
+nav a:hover,
+nav a.on,
+button,
+.btn {
+  background: linear-gradient(90deg, #3350cc, #5c8ae0);
+}
+
+.card {
+  background: linear-gradient(135deg, #89c6f4, #969697);
+}
+
+/* supaya tulisan menu terbaca */
+nav a,
+nav small {
+  color: #fff;
+}
+body {
+  background: linear-gradient(135deg, #d3c6cf 0%, #24075d 45%, #8eabc7 100%) fixed;
 }

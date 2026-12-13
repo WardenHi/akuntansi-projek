@@ -14,7 +14,7 @@ foreach ($rows as $r) {
 ?>
 
 <div class=stats>
-  <div class=card>Total Jenis Barang<b><?=count($rows)?></b></div>
+  <div class=card>Total Barang<b><?=count($rows)?></b></div>
   <div class=card>Total Stok<b><?=$totalStok?></b></div>
   <div class=card>Nilai Persediaan<b>Rp <?=rp($totalNilai)?></b></div>
 </div>

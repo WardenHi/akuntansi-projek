@@ -17,14 +17,14 @@ crud([
 
     // Flag 'o' = optional
     'f' => [
-        'kode_barang'  => ['Kode barang', 'text'],
-        'nama_barang'  => ['Nama barang', 'text'],
-        'id_jenis'     => ['Jenis barang', 'select', opt('jenis_barang', 'id_jenis', 'nama_jenis')],
+        'kode_barang'  => ['Kode Barang', 'text'],
+        'nama_barang'  => ['Nama Barang', 'text'],
+        'id_jenis'     => ['Jenis Barang', 'select', opt('jenis_barang', 'id_jenis', 'nama_jenis')],
         'id_merek'     => ['Merek', 'select', opt('merek', 'id_merek', 'nama_merek')],
-        'harga_beli'   => ['Harga beli', 'number'],
-        'harga_jual'   => ['Harga jual', 'number'],
+        'harga_beli'   => ['Harga Beli', 'number'],
+        'harga_jual'   => ['Harga Jual', 'number'],
         'stok'         => ['Stok', 'number'],
-        'stok_minimum' => ['Stok minimum', 'number', null, 'o'],
+        'stok_minimum' => ['Stok Minimum', 'number', null, 'o'],
     ],
 
     'show' => [
